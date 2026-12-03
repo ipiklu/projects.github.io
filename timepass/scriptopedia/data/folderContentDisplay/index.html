@@ -1,0 +1,46 @@
+<!-- index.html -->
+<button id="openModalBtn">Choose Directory to Extract</button>
+
+<dialog id="dirModal">
+  <h3>Select Directory</h3>
+  <ul id="dirList"></ul>
+  <button id="closeModalBtn">Close & Stop</button>
+</dialog>
+
+<script>
+  const API = "http://127.0.0.1:8080";
+  const modal = document.getElementById("dirModal");
+  const dirList = document.getElementById("dirList");
+
+  document.getElementById("openModalBtn").addEventListener("click", async () => {
+    const res = await fetch(`${API}/api/directories`);
+    const data = await res.json();
+    dirList.innerHTML = "";
+
+    for (const dir of data.directories) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.textContent = `Extract: ${dir}`;
+      btn.onclick = async () => {
+        const r = await fetch(`${API}/api/extract`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ directory: dir })
+        });
+        alert(JSON.stringify(await r.json()));
+      };
+      li.appendChild(btn);
+      dirList.appendChild(li);
+    }
+    modal.showModal();
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", async () => {
+    modal.close();
+    await fetch(`${API}/api/cancel`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason: "modal_closed" })
+    });
+  });
+</script>
