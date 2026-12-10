@@ -240,6 +240,17 @@ const JSON_TABLE = [
 					<a title="Click-To-Download"  href="data/folderContentDisplay/folderContentDisplay.zip" class="index-alert">folderContentDisplay.zip</a>
 				</td>
 			</tr>
+			<tr>
+				<td width="38">
+					<a title="Click-To-Download" href="data/snake~run.zip" class="index-alert">
+						<img src="img/zip.png" title="Click-To-Download" style="max-width: 70px;">
+					</a>
+				</td>
+				<td align="left">
+					<span title="Tap-To-Play" class="index-alert" onclick="window.open('../snake~run/index.html','_blank','fullscreen,scrollbar');">&#x1F40D;</span>
+					<a title="Click-To-Download"  href="data/snake~run.zip" class="index-alert">snake~run.zip</a>
+				</td>
+			</tr>
 		</tbody>
 		</table>`
 	},

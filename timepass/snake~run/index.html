@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>S N A K E ~ R U N</title>
+  <link rel = "icon" href="img/s.gif" type="image/x-icon">
+  <!-- Google Fonts: JetBrains Mono for authentic crisp console typography -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/fonts.googleapis.css">
+  <!---Alert--->
+	<link rel="stylesheet" href="../../alertify.js-0.3.11/themes/alertify.core.css" />
+	<link rel="stylesheet" href="../../alertify.js-0.3.11/themes/alertify.default.css" />
+    <script src="../../alertify.js-0.3.11/lib/alertify.min.js"></script>  
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Retro Terminal HUD -->
+    <header class="console-header">
+    <a href="../../index.html" title="Home"><img alt="logo" src="img/s.gif" class="imgS"/></a>
+      <div class="title-row">
+        <div class="game-title index-alert" onClick="reloadClear()" title="Refresh this page" style="cursor:pointer;"><span>+</span>SNAKE~RUN<span>+</span></div>
+        <div class="header-actions">
+        <span onClick="return(view());" title="About Us" >	
+            <img alt="about-us-icon" src="img/LOADING.gif" style="width:50px; cursor:pointer;">
+         </span>
+          <button id="btnToggleDpad" class="icon-btn" title="Show/Hide Touch Controls">D-PAD</button>
+          <button id="btnSound" class="icon-btn" title="Toggle Retro Synth Sound">&#x1F50A;</button>
+          <button id="btnPauseTop" class="icon-btn" title="Pause / Resume (P)">PAUSE</button>
+          <button class="icon-btn" onClick="window.location='../server/index.html'" title="Go back to main library" style="background:#AA205C; color:#EEE; float:right">
+     	<img src="img/back.gif" alt="Back button" style="max-width:10px" /></button>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">Score:</span>
+          <span id="hudScore" class="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">High Score:</span>
+          <span id="hudHighScore" class="hud-high">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Speed:</span>
+          <span id="hudSpeed" class="hud-speed">1.00x</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 50x50 Board Viewport -->
+    <main class="board-stage" id="boardStage">
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start Screen Overlay -->
+        <div id="startOverlay" class="overlay">
+          <div class="ascii-box">
+            <div class="ascii-banner">=========================================</div>
+            <div class="overlay-title">S N A K E ~ R U N</div>
+            <div class="ascii-banner">=========================================</div>
+
+
+            <div class="controls-guide">
+              <span class="controls-guide-header">Controls & Mechanics:</span>
+              <div>• Desktop: <span class="key-badge">Arrows</span> or <span class="key-badge">W A S D</span> to Move</div>
+              <div>• Mobile: <strong>Swipe</strong> on board or use <strong>D-Pad</strong></div>
+              <div>• Pause: <span class="key-badge">P</span> or <span class="key-badge">Space</span> | Border: <strong>Wrap-Around</strong></div>
+              <div>• Grid: <strong>50×50</strong> | Speed boosts every <span style="color:var(--food-color);font-weight:700;">()</span> eaten</div>
+            </div>
+
+            <button id="btnStart" class="primary-btn">START GAME</button>
+            <div class="sub-hint">Press any key or tap button to start</div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="overlay hidden">
+          <div class="ascii-box">
+            <div class="overlay-title" style="color: var(--snake-head);">[ P A U S E D ]</div>
+            <p style="font-size: 0.82rem; color: var(--text-primary); margin-bottom: 14px;">
+              Game execution suspended.
+            </p>
+            <button id="btnResume" class="primary-btn">RESUME GAME</button>
+            <div class="sub-hint">Press P, Space, or tap Resume</div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameOverOverlay" class="overlay hidden">
+          <div class="ascii-box">
+            <div class="overlay-title danger">G A M E &nbsp; O V E R</div>
+            <div id="newRecordBadge" class="new-record-badge hidden">★ NEW HIGH SCORE ★</div>
+            <div class="controls-guide" style="text-align: center;">
+              <div>Final Score: <strong id="finalScore" style="color: var(--snake-head); font-size: 1rem;">0</strong></div>
+              <div style="margin-top: 4px;">Best Score: <strong id="finalHighScore" style="color: var(--snake-body);">0</strong></div>
+            </div>
+            <button id="btnRestart" class="primary-btn">PLAY AGAIN / RESTART</button>
+            <div class="sub-hint">Press Enter, Space, R, or tap to restart</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile / Touch D-Pad Controls -->
+    <footer class="touch-controls" id="touchControls">
+      <div class="side-touch-actions">
+        <button id="btnTouchPause" class="action-pill">PAUSE<br>[ P ]</button>
+      </div>
+
+      <div class="dpad-grid" role="group" aria-label="Directional Controls">
+        <button class="dpad-btn dpad-up" data-dir="UP" aria-label="Move Up">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="LEFT" aria-label="Move Left">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="DOWN" aria-label="Move Down">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="Move Right">▶</button>
+      </div>
+
+      <div class="side-touch-actions">
+        <button id="btnTouchRestart" class="action-pill" style="color: var(--cyan-accent);">RESET<br>[ R ]</button>
+      </div>
+    </footer>
+    <center> <font color="#AA205C">
+       <p id="date" style="color:#AA205C; font-size:12px;"> </p>
+       <script>
+        document.getElementById("date").innerHTML = Date();
+       </script> </font></center>
+            <p style="color:#AA205C; font-size:12px;">|| Copyright protected &copy; <script>document.write(new Date().getFullYear())</script>, All Rights Not Reserved ||</p>
+            <p style="color:#AA205C; font-size:12px;"> Design by Sayantan Kundu || <a style="color:#AA205C; font-size:12px; font-weight: bold;" href="../../sitemap/index.html" title="Sitemap">Sitemap </a>||</p>
+      </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
