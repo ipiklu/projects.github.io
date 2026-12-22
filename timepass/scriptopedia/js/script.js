@@ -562,6 +562,20 @@ function openEditableTab() {
 	  // URL.revokeObjectURL(blobUrl); 
 }
 
+<!---Search button hoover rainbow Coustomization---> 
+	const searchButton = document.getElementById("searchButton");
+	
+	searchButton.addEventListener("pointermove", (e) => {
+		const rect = searchButton.getBoundingClientRect();
+		searchButton.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+		searchButton.style.setProperty("--my", `${e.clientY - rect.top}px`);
+	});
+	
+	searchButton.addEventListener("pointerleave", () => {
+		searchButton.style.setProperty("--mx", "50%");
+		searchButton.style.setProperty("--my", "50%");
+	});
+
 <!---POPUP Coustomization---> 
 	  function view() {
           alertify.alert(`

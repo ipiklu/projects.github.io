@@ -14,11 +14,11 @@ const JSON_DATA = [
 	},
 	{
 		title: "certificate verification commands",
-		content: `<p align="left"><b><u>Command for Server-Side Verification:-</u></b></p>
-					<p align="left"><i style="color:rgba(170, 32, 92, 0.5);">openssl s_client -showcerts IP_ADDRESS:PORT</i></p>
-				  <p align="left"><b><u>Command for Client-Side Date Verification</u></b></p>
-					<p align="left"><i style="color:rgba(170, 32, 92, 0.5);">openssl x509 -in certficate.crt -noout -dates</i></p>
-				  <p align="left"><b><u>Command for .JKS file Verification</u></b></p>
-					<p align="left"><i style="color:rgba(170, 32, 92, 0.5);">keytool -list -v -keystore FileName.jks -alias AliasName</i></p>`
+		content: `<p align="left"><img src="img/solutionImg.png" style="max-width: 20px;">&nbsp;<b style="font-size: 20px;"><u>Command for Server-Side Verification:-</u></b></p>
+					<p align="left">&nbsp;&nbsp;<img src="img/terminal-icon-lg.png" style="max-width: 20px;">&nbsp;<i style="color:rgba(170, 32, 92, 0.5); font-size: 17px;">openssl s_client -showcerts IP_ADDRESS:PORT</i></p>
+				  <p align="left"><img src="img/solutionImg.png" style="max-width: 20px;">&nbsp;<b style="font-size: 20px;"><u>Command for Client-Side Date Verification</u></b></p>
+					<p align="left">&nbsp;&nbsp;<img src="img/terminal-icon-lg.png" style="max-width: 20px;">&nbsp;<i style="color:rgba(170, 32, 92, 0.5); font-size: 17px;">openssl x509 -in certficate.crt -noout -dates</i></p>
+				  <p align="left"><img src="img/solutionImg.png" style="max-width: 20px;">&nbsp;<b style="font-size: 20px;"><u>Command for .JKS file Verification</u></b></p>
+					<p align="left">&nbsp;&nbsp;<img src="img/terminal-icon-lg.png" style="max-width: 20px;">&nbsp;<i style="color:rgba(170, 32, 92, 0.5); font-size: 17px;">keytool -list -v -keystore FileName.jks -alias AliasName</i></p>`
 	}
 ];

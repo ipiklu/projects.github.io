@@ -63,13 +63,69 @@ body::-webkit-scrollbar-track {
 	}
 
 #searchButton {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 999px;
     background: rgba(170, 32, 92, 0.5);
     color: #AA205C;
-    border: none;
-    padding: 0 25px;
-    border-radius: 2.5rem;
+    font-size: 17px;
+    font-weight: 500;
     cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
+
+/* Soft rainbow halo that stays ONLY on the borderline */
+#searchButton::before {
+    content: "";
+    position: absolute;
+    inset: -6px; /* How far outside the pill the soft glow bleeds */
+    padding: 8px; /* Thickness of the rim band */
+    border-radius: inherit;
+    background:
+        radial-gradient(circle 28px at var(--mx) var(--my), #ea4335 0%, transparent 72%),
+        radial-gradient(circle 30px at calc(var(--mx) + 18px) calc(var(--my) + 4px), #fbbc04 0%, transparent 74%),
+        radial-gradient(circle 30px at calc(var(--mx) + 24px) calc(var(--my) + 18px), #34a853 0%, transparent 74%),
+        radial-gradient(circle 28px at calc(var(--mx) + 8px) calc(var(--my) + 26px), #4285f4 0%, transparent 74%);
+    filter: blur(5px);
+
+    /* Punch out the middle so the glow stays strictly on the rim */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+#searchButton:hover:not(:disabled)::before {
+    opacity: 0.95;
+}
+
+#searchButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: rgba(170, 32, 92, 0.72); /* or transparent / #1e1f22, not #f1f3f4 */
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+#searchButton:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
 #searchButton:hover {
     color: #fff;
 	background: #AA205C;
@@ -111,6 +167,7 @@ body::-webkit-scrollbar-track {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+	filter: drop-shadow(0 0 8px rgba(255, 102, 0, 0.55));
 }
 
 #searchButton:disabled::before {
@@ -119,6 +176,8 @@ body::-webkit-scrollbar-track {
     inset: -1.5px; /* Controls how far the glow spreads outside */
     padding: 3px; /* Controls border thickness */
     border-radius: 2.5rem; /* Matches button shape */ 
+	opacity: 1;
+    z-index: -1;
     background: conic-gradient(
         from var(--gradient-angle),
         #69EC6F,
